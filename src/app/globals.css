@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Token brand Sekata, lihat DESIGN.md. Nama token lama (bg, ink, accent, …) tetap dipakai komponen. */
+:root {
+  /* Dari logo: charcoal + gradasi emas */
+  --charcoal: #3a3a3c;
+  --gold-300: #d9bc90; /* teks/ikon emas di atas charcoal */
+  --gold-400: #c1a576; /* garis aksen, ring fokus di charcoal, badge; JANGAN untuk teks di latar terang */
+  --gold-600: #997d4d; /* ikon besar & ring fokus di latar terang (3.9:1), border fokus input */
+  --gold-700: #7a5f30; /* teks/link emas di latar terang */
+  --gold-gradient: linear-gradient(135deg, #d9bc90 0%, #c1a576 50%, #997d4d 100%);
+
+  --bg: #f7f5f1;
+  --card: #ffffff;
+  --ink: #3a3a3c;
+  --muted: #6b6760;
+  --line: #e6e1d8;
+  /* Tombol utama = charcoal */
+  --accent: var(--charcoal);
+  --accent-ink: #ffffff;
+
+  /* Status: fungsional, bukan emas */
+  --ongoing: #2563eb;
+  --pending: #c27a0e;
+  /* #c27a0e cuma ±3.4:1 di putih; untuk TEKS pending pakai versi gelap ini (5:1). */
+  --pending-ink: #b45309;
+  --done: #15803d;
+
+  /* Warna ring fokus; latar gelap (header/nav, lightbox) menimpanya lewat utilitas on-dark. */
+  --focus-ring: var(--gold-600);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-charcoal: var(--charcoal);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-ongoing: var(--ongoing);
+  --color-pending: var(--pending);
+  --color-pending-ink: var(--pending-ink);
+  --color-done: var(--done);
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    accent-color: var(--charcoal);
+    -webkit-tap-highlight-color: rgb(193 165 118 / 0.25);
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    /* App terpasang di iPhone (status bar transparan): konten mulai di bawah status bar. Di browser biasa = 0. */
+    padding-top: env(safe-area-inset-top);
+  }
+  /* Pita charcoal di belakang status bar (jam/baterai putih tetap terbaca, juga di halaman login yang terang). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: env(safe-area-inset-top);
+    background: var(--charcoal);
+    z-index: 1500;
+    pointer-events: none;
+  }
+  /* Fokus keyboard selalu terlihat: ring emas 2px + offset 2px (gold-600 di terang, gold-400 di charcoal). */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+  ::selection {
+    background: var(--gold-300);
+    color: var(--charcoal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tap target ≥ 44px untuk jari; dengan mouse (pointer halus) boleh lebih ringkas. */
+@utility tap {
+  @apply inline-flex min-h-11 items-center pointer-fine:min-h-8;
+}
+/* Latar gelap: ring fokus pakai emas brand (gold-400 di charcoal = 4.8:1). */
+@utility on-dark {
+  --focus-ring: var(--gold-400);
+}
+@utility card {
+  @apply rounded-lg border border-line bg-card;
+  /* Kartu putih di dalam latar gelap (mis. menu akun di header) kembali ke ring terang. */
+  --focus-ring: var(--gold-600);
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-accent-ink hover:bg-accent/90;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-card text-ink hover:border-muted/40 hover:bg-bg;
+}
+/* Jarang: CTA penting saja. */
+@utility btn-accent {
+  @apply btn bg-gold-400 text-charcoal hover:bg-gold-300;
+}
+@utility link {
+  @apply text-gold-700 underline-offset-4 hover:underline;
+}
+@utility input {
+  @apply min-h-11 w-full rounded-lg border border-line bg-card px-3 py-2 text-base text-ink outline-hidden transition-colors duration-150 ease-out placeholder:text-muted focus:border-gold-600 focus:ring-2 focus:ring-gold-400/25 disabled:opacity-60;
+}
+@utility label {
+  @apply mb-1.5 block text-sm text-muted;
+}
+/* Baris checkbox + teks: seluruh baris bisa diketuk. */
+@utility check-row {
+  @apply flex min-h-11 cursor-pointer items-center gap-2 text-sm pointer-fine:min-h-8;
+}
+@utility chip {
+  @apply inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-card px-3.5 text-sm text-ink transition-colors duration-150 ease-out pointer-fine:min-h-8 pointer-fine:px-3 pointer-fine:text-xs;
+}
+/* Pil statis (bukan tombol). Warna border/latar diisi pemakai. */
+@utility badge {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-xs whitespace-nowrap;
+}
+/* Gaya logo: huruf besar renggang. */
+@utility eyebrow {
+  @apply text-xs tracking-[0.2em] text-muted uppercase;
+}
+/* Judul seksi + garis aksen emas pendek. */
+@utility section-title {
+  @apply eyebrow mb-3;
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-top: 0.5rem;
+    background: var(--gold-gradient);
+  }
+}
+
+/* Leaflet: CSS-nya dimuat belakangan (chunk peta), jadi selektor di sini dibuat lebih spesifik. */
+:root .leaflet-container {
+  font-family: inherit;
+}
+.leaflet-container .leaflet-popup-content a,
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--gold-700);
+}
+.leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  color: var(--ink);
+}

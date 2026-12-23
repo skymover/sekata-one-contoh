@@ -1,0 +1,6 @@
+{
+  "name": "sekata-one-halaman-contoh",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" }
+}
