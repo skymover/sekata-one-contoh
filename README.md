@@ -23,6 +23,20 @@ Dua kegunaan lain hanya ada di web asli:
 - **Ask AI:** bertanya soal data dengan bahasa biasa, dan menyusun draft dokumen yang disimpan sendiri oleh user.
 - **Pengiriman:** tim Operational mencatat katalog dan sampel yang dipinjam, diberikan, dan kembali.
 
+## Rencana ke depan
+
+Sekarang baru penjualan dan pengiriman katalog. Divisi lain menyusul satu per satu, dan semuanya bertemu di project yang lahir dari SO.
+
+| Urutan | Divisi | Yang dibangun |
+| --- | --- | --- |
+| 1 | Lapangan | Project otomatis dari SO, survey, jadwal pasang, foto dari HP |
+| 2 | FAP (finance dan purchasing) | Pesanan barang, barang tiba, hutang, piutang |
+| 3 | Operational | Penyesuaian pengiriman, lalu inventory |
+| 4 | Design | Request, preview, revisi, dan persetujuan |
+| 5 | Sales | Leads dan forecast |
+
+Contoh pemakaian tiap divisi, hak akses, dan hal yang belum diputuskan ada di [docs/rencana.md](docs/rencana.md#rencana-per-divisi).
+
 ## Web contoh
 
 https://sekata-one-contoh.vercel.app, tanpa login, ditutup 6 Januari 2027. Tujuannya mencari masukan tentang tampilan dan alurnya. Yang bisa dicoba:
