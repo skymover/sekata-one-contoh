@@ -1,6 +1,6 @@
 # Yang sudah ada dan rencananya
 
-Diperbarui 23 Desember 2026.
+Diperbarui 24 Desember 2026. Kegunaan tiap halaman ada di [README](../README.md#untuk-apa).
 
 ## Sudah dipakai di web asli
 
@@ -12,7 +12,7 @@ Diperbarui 23 Desember 2026.
 - Pengiriman katalog dan sampel.
 - Akun per tim, log perubahan, dan cadangan mingguan.
 
-## Berikutnya
+## Berikutnya di web asli
 
 1. Domain dan email sistem.
 2. Pindah hosting ke VPS.
@@ -21,6 +21,12 @@ Diperbarui 23 Desember 2026.
 5. Inventory.
 6. Design: request, revisi, dan persetujuan.
 7. Leads dan forecast.
+
+## Rencana salinan contoh ini
+
+- Web contoh dibuka sampai 5 Januari 2027, lalu tertutup sendiri.
+- Issue dan Pull Request dibaca pemilik repo. Usulan yang diterima dipindahkan ke web asli.
+- Ask AI dan simpan data belum dijadwalkan di sini, karena butuh database dan kuota AI sendiri.
 
 ## Masukan yang paling dicari
 

@@ -1,6 +1,5 @@
 "use server";
 
-import { randomInt } from "node:crypto";
 import { refresh } from "next/cache";
 import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/auth";
@@ -9,10 +8,8 @@ import { TEAMS, type Team } from "@/lib/roles";
 import { createClient } from "@/lib/supabase/server";
 import type { FormState } from "./auth";
 
-/** Password awal acak per akun, tampil sekali di layar superuser. must_set_password memaksa menggantinya saat login pertama.
- *  8 huruf: lebih pendek dari batas password baru (10), jadi tidak bisa dipakai lagi. Tanpa huruf yang mirip (0/O, 1/l/I). */
-const HURUF = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const passwordAwal = () => Array.from({ length: 8 }, () => HURUF[randomInt(HURUF.length)]).join("");
+/** Password awal semua akun baru (permintaan Raka 22 Des 2026). must_set_password memaksa menggantinya saat login pertama. */
+const PASSWORD_AWAL = "ganti-password-ini";
 
 const teamsFrom = (values: unknown[]) =>
   values.map(String).filter((t): t is Team => TEAMS.some((x) => x.key === t));
@@ -55,10 +52,9 @@ export async function createUser(_prev: FormState, formData: FormData): Promise<
   if (teams.length === 0) return { error: "Pilih minimal satu tim." };
 
   const admin = createAdminClient();
-  const awal = passwordAwal();
   const { data, error } = await admin.auth.admin.createUser({
     email,
-    password: awal,
+    password: PASSWORD_AWAL,
     email_confirm: true,
     user_metadata: { full_name: fullName },
   });
@@ -69,7 +65,7 @@ export async function createUser(_prev: FormState, formData: FormData): Promise<
   if (teamErr) return { error: `Akun dibuat, tapi tim gagal diset: ${teamErr.message}` };
 
   refresh();
-  return { ok: `Akun ${email} dibuat. Password awal: ${awal} (catat sekarang, tidak ditampilkan lagi). Wajib diganti saat login pertama.` };
+  return { ok: `Akun ${email} dibuat. Password awal: ${PASSWORD_AWAL}, wajib diganti saat login pertama.` };
 }
 
 /** Ubah tim seorang user (superuser saja). */

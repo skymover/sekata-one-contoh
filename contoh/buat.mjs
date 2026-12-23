@@ -8,7 +8,7 @@ for (const [nama, isi] of Object.entries(buat())) {
   if (!pat.test(html)) throw new Error("Tempat data tidak ketemu: " + nama);
   html = html.replace(pat, (_, a) => `${a} data-ver="${ASOF}">${gzipSync(JSON.stringify(isi), { level: 9 }).toString("base64")}</script>`);
 }
-const pita = `<div role="note" style="position:relative;z-index:50;padding:8px 16px;background:#3a3a3c;color:#fff;font:14px/1.4 Lato,sans-serif;text-align:center">Contoh untuk uji coba. Semua nama dan angka di sini palsu. Ditutup ${new Date(TUTUP).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}.</div>`;
+const pita = `<div role="note" style="position:relative;z-index:50;padding:8px 16px;background:#3a3a3c;color:#fff;font:14px/1.4 Lato,sans-serif;text-align:center">Contoh untuk uji coba. Semua nama dan angka di sini palsu. Ditutup ${new Date(TUTUP).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}. <a href="https://github.com/skymover/sekata-one-contoh#readme" style="color:#fff;text-decoration:underline">Penjelasan dan cara memberi masukan</a></div>`;
 html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body>\n${pita}\n${html}\n</body></html>`;
 fs.mkdirSync(path.join(di, "jadi"), { recursive: true });
 fs.writeFileSync(path.join(di, "jadi/index.html"), html);
